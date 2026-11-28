@@ -269,3 +269,128 @@ g++ -E -o tu_code.ii pre_test.cpp # Θα δημιουργηθεί το αρχε�
 
 Κοιτώντας τις τελευταίες γραμμές, θα δείτε πως δεν υπάρχει πουθενά η μακροεντολή `TEXT` ή `CODE_BLOCK` που ορίσαμε. Ο compiler δεν τις βλέπει ποτέ, και δεν θα γνωρίζει ποτέ για την ύπαρξή τους.
 
+## Η συνάρτηση main
+
+Έχουμε ήδη δει στα πιο πάνω παραδείγματα συνέχεια να ορίζουμε μία συνάρτηση `main`. Όπως έχει αναφερθεί σύντομα, αυτή η συνάρτηση είναι απαραίτητο να οριστεί για να εκτελεστεί ένα πρόγραμμα. Πρέπει ακόμη να επιστρέφει την τιμή 0 αν εκτελέστηκε επιτυχώς, ή κάποιον άλλον ακέραιο αν εντοπιστεί κάποιο σφάλμα. Θα δούμε αργότερα τί ακριβώς σημαίνει η "επιστροφή" μίας τιμής από μία συνάρτηση. Στην ουσία, μόλις καλείται ένα πρόγραμμα να τρέξει ως `./my_program` από το terminal, αυτή η σειρά εντολών στο εσωτερικό της είναι που εκτελείται. Αν δεν έχει οριστεί η συνάρτηση, ή δεν έχει οριστεί σωστά, ο compiler θα παραπονεθεί και δεν θα μεταφράσει καν τον κώδικα. 
+
+Μία σημαντική κατηγοριοποίηση παραμέτρων ή μεταβλητών του προγράμματος είναι αυτές που ο ορίζονται (ή υπολογίζονται) όσο το πρόγραμμα κάνει compile. Η τιμή τους δηλαδή δεν εξαρτάται από ελεύθερες παραμέτρους που μπορεί δώσουμε στο πρόγραμμα όταν το καλούμε, αλλά τις έχουμε ενσωματώσει στο πρόγραμμα (είναι "hardcoded"). Για παράδειγμα, ο αριθμός που θα τυπωθεί στην οθόνη στον παρακάτω κώδικα προκύπτει πάντα ο ίδιος, επειδή έχουμε κάνει "hardcode" τις τιμές 10 και 15 στις μεταβλητές `a` και `b`:
+
+
+::: {.content-visible when-format="html"}
+Τροποποιήστε τον παρακάτω κώδικα και πατήστε **▶ Εκτέλεση** (ή `Ctrl+Enter`) για να τον μεταγλωττίσετε και να τον τρέξετε:
+:::
+
+```{.cpp .run}
+#include <cstdio> // Contains the `printf` function
+
+int main() {
+    int a = 10;
+    int b = 15;
+    printf("Addition result: %d", a+b);
+    return 0;
+}
+```
+
+
+Τί πρέπει να κάνουμε αν θέλουμε το πρόγραμμά μας να είναι πιο ελαστικό και να δέχεται παραμέτρους, ώστε η συμπεριφορά του να εξαρτάται από το τί θα του δώσουμε;
+
+Για αρχή μην δώσετε σημασία στην σύνταξη του κώδικα με τα περίεργα σύμβολά του, απλά δοκιμάστε να κάνετε τον κώδικα compile, και να τον τρέξετε με τον τρόπο που δίνεται, και αν θέλετε πειραματιστείτε. Το σημαντικό είναι πως μπορούμε να δώσουμε στο πρόγραμμά μας παραμέτρους όταν το καλούμε απο το terminal, αν και όταν έχουμε πολλές παραμέτρους συνήθως απλά λέμε στο πρόγραμμα να τις διαβάσει από ένα αρχείο. Θα επιστρέψουμε στην συνάρτηση main όταν εξοικειωθούμε με την σύνταξη της C.
+
+::: {.callout-note icon=false}
+## Μία πρώτη ματιά στην παραμετροποίηση της συνάρτησης main
+
+Θα κατασκευάσουμε ένα πρόγραμμα που δέχεται από τον χρήστη 2 ακεραίους και υπολογίζει την διαφορά τους. Θα επιβάλουμε στο πρόγραμμα να εκτελείται με 4 παραμέτρους. Η πρώτη θα πρέπει να είναι η λέξη `-a`, που θα ακολουθείται από την δεύτερη παράμετρο που είναι η τιμή του πρώτου ακεραίου. Η τρίτη και τέταρτη παράμετρος θα είναι `-b` και η τιμή του δεύτερου ακεραίου αντίστοιχα. Θα μπορούσαμε να κάνουμε το πρόγραμμα να δέχεται μόνο δύο παραμέτρους, τους δύο ακεραίους, αλλά η εκτέλεση της εντολής στο terminal
+```sh
+./<program_name> -a 10 -b 20
+```
+που θα είναι και η μορφή που θέλουμε, ίσως είναι πιο βολική από την
+```sh
+./<program_name> 10 20
+```
+
+Δημιουργήστε σε κάποιον φάκελο ένα αρχείο `test_main.cpp`.
+
+```sh
+touch test_main.cpp
+```
+
+Έπειτα, κάνετέ του επικόλληση τον παρακάτω κώδικα. Μπορεί να φαίνεται πολύ δυσανάγνωστος, και αυτό είναι επειδή είναι γραμμένος σε ωμή C.
+Όταν μάθουμε την σύνταξη της C++, η ίδια δουλειά θα μπορεί να γίνει και με πολύ πιο ευανάγνωστο και λιγότερο τρομακτικό τρόπο, αλλά και με τις δύο γλώσσες θα μάθουμε να οργανώνουμε έναν κώδικα σε ξεχωριστά κομμάτια ώστε να διαβάζεται και να αποδομείται πολύ πιο εύκολα.
+
+```cpp
+#include <climits>
+#include <cstdlib>
+#include <cstring>
+#include <stdio.h>
+#include <errno.h>
+
+// argc: Ακέραιος, ο αριθμός των παραμέτρων, συμπεριλαμβανομένου του ονόματος του προγράμματος
+// argv: Ουσιαστικά μία λίστα με λέξεις, που είναι οι παράμετροι που δώσαμε στο πρόγραμμα
+int main(int argc, char* argv[]){
+    printf("Total arguments (including the program name): %d\n", argc);
+
+    // Making sure that 4 arguments were passed after the program name
+    if (argc != 5){
+        fprintf(stderr, "Error: Expected 4 free parameters, but %d were given!\n", argc-1);
+        exit(EXIT_FAILURE);
+    }
+
+    // Printing what was given in the terminal:
+    printf("The program name (first and fixed argument): %s\n", argv[0]);
+    printf("Free arguments given, each one a distinct word: \"%s\", \"%s\", \"%s\", \"%s\"\n", argv[1], argv[2], argv[3], argv[4]);
+
+    printf("Making sure the input is of the form '-a <integer> -b <integer>' ...\n");
+
+
+    // Making sure the 1st and 3rd free parameters (2nd and 4th arguments) after the program name are "-a" and "-b"
+    if (strcmp(argv[1], "-a")){
+        fprintf(stderr, "Error: The first free parameter should be \"-a\", not \"%s\"!\n", argv[1]);
+        exit(EXIT_FAILURE);
+    } else if (strcmp(argv[3], "-b")){
+        fprintf(stderr, "Error: The first free parameter should be \"-b\", not \"%s\"!\n", argv[3]);
+        exit(EXIT_FAILURE);
+    }
+
+    // Trying to convert the 2nd and 4th free parameters to integers:
+    
+    char* endptr;
+    errno = 0;
+    int a, b; // assign the integers here
+
+    int* values[2] = {&a, &b};
+    for (int i = 0; i < 2; ++i){
+        const char* value_str = argv[2*i + 2];
+        long value = strtol(value_str, &endptr, 10);
+
+
+        if (endptr == value_str || *endptr != '\0' || errno == ERANGE) {
+            fprintf(stderr, "Error: '%s' is not a valid long integer\n", value_str);
+            return EXIT_FAILURE;
+        }
+
+        // Check for overflow
+        if (errno == ERANGE || value < INT_MIN || value > INT_MAX) {
+            fprintf(stderr, "Error: Integer out of range\n");
+            return EXIT_FAILURE;
+        } else {
+            *values[i] = (int)value;
+        }
+    }
+
+
+    printf("All good: a - b = %d\n", a-b);
+
+    return EXIT_SUCCESS;
+}
+```
+
+
+
+Κάνετε compile το `test_main.cpp` σε ένα πρόγραμμα με όνομα της επιλογής σας, για παράδειγμα `compiled_test` και εκτελέστε το:
+
+```sh
+gcc test_main.cpp -o compiled_test  # compile με τον gcc ή g++
+./compiled_test -a 17 -b 7          # run
+```
+
+:::

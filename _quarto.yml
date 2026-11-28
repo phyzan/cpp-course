@@ -8,9 +8,9 @@ book:
   cover-image: images/cpp-cover.png
   chapters:
     - index.qmd
-    - softwares.qmd
-    - program-creation.qmd
-    - chapter1/c_intro.qmd
+    - chapters/1-softwares.qmd
+    - chapters/2-program-creation.qmd
+    - chapters/3-c_intro.qmd
 
 lang: el
 
