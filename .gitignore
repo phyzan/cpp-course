@@ -4,3 +4,9 @@
 /.luarc.json
 /.quarto/
 /_book/
+
+# LaTeX leftovers from failed PDF builds
+/index.tex
+/index.log
+/index.aux
+/index.toc

@@ -164,4 +164,4 @@ g++ -std=c++20 -o main main.cpp
 
 Κατεβάστε και εγκαταστήστε το Visual Studio Code από την [επίσημη ιστοσελίδα](https://code.visualstudio.com/download?_exp_download=d53503e735) του. Μετά την εγκατάσταση, ανοίξτε τα extensions για να κατεβάσετε τον language server `clangd`:
 
-![Η επέκταση `clangd` (από την LLVM) στο Extensions Marketplace του VS Code.](images/clangd.png){#fig-clangd fig-alt="Αναζήτηση clangd στο Extensions Marketplace του VS Code, με την επέκταση clangd της LLVM επιλεγμένη." width="80%"}
+![Η επέκταση `clangd` (από την LLVM) στο Extensions Marketplace του VS Code.](../images/clangd.png){#fig-clangd fig-alt="Αναζήτηση clangd στο Extensions Marketplace του VS Code, με την επέκταση clangd της LLVM επιλεγμένη." width="80%"}
