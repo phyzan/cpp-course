@@ -150,7 +150,7 @@ New-Item -ItemType File main.cpp, include/walk.hpp, include/core/greet.hpp, incl
 
 Στα αρχεία, βάλτε τα εξής περιεχόμενα.
 
-```{.cpp filename="include/greet.hpp"}
+```{.cpp filename="include/core/greet.hpp"}
 #include <stdio.h>
 
 void greet() {
@@ -158,7 +158,7 @@ void greet() {
 }
 ```
 
-```{.cpp filename="include/shout.hpp"}
+```{.cpp filename="include/core/shout.hpp"}
 #include <stdio.h>
 
 void shout() {
@@ -201,7 +201,7 @@ g++ -o test_greet main.cpp  # compile
 g++ -E -o tu.ii main.cpp
 ```
 
-Οι περισσότερες γραμμές στην αρχή είναι επικόλληση από το `stdio.h>`, ενώ στο τέλος είναι και ο δικός μας κώδικας.
+Οι περισσότερες γραμμές στην αρχή είναι επικόλληση από το `<stdio.h>`, ενώ στο τέλος είναι και ο δικός μας κώδικας.
 
 Αν τώρα αποφασίσουμε να κάνουμε compile με την παρακάτω εντολή, η οποία λέει στον compiler να συμπεριλάβει και τον φάκελο `include` στους φακέλους που αναζητάει αρχεία, πώς θα μπορούσαμε να αντικαταστήσουμε τις 3 πρώτες γραμμές του `main.cpp`;
 
@@ -232,7 +232,7 @@ g++ -Iinclude -o test_greet main.cpp
 #define TEXT "Just some text"
 
 int main() {
-    printf(TEXT);
+    printf(TEXT "\n");
     return 0;
 }
 ```
@@ -252,9 +252,10 @@ int main() {
 Οι μακροεντολές δεν είναι κώδικας που βλέπει ο compiler και δεν εντάσσεται σε αυτόν
 τον κανόνα, οπότε διαφορετικές μακροεντολές πρέπει να βρίσκονται σε διαφορετική γραμμή.
 */
-#define CODE_BLOCK \  // Εδώ ξεκινάει η μακροεντολή
+#define CODE_BLOCK \
+/* Εδώ ξεκινάει η μακροεντολή*/ \
 int main() { \
-    printf(TEXT); // Εδώ τελειώνει ο ορισμός της
+    printf(TEXT "\n"); // Εδώ τελειώνει ο ορισμός της
 
 CODE_BLOCK // Ο preprocessor απλά κάνει επικόλληση εδώ
     return 0;
