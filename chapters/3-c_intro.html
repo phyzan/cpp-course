@@ -354,9 +354,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Στα αρχεία, βάλτε τα εξής περιεχόμενα.</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
-<pre><strong>include/greet.hpp</strong></pre>
+<pre><strong>include/core/greet.hpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-filename="include/greet.hpp"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-filename="include/core/greet.hpp"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> greet<span class="op">()</span> <span class="op">{</span></span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    printf<span class="op">(</span><span class="st">"Hello from greet.hpp!</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
@@ -364,9 +364,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
-<pre><strong>include/shout.hpp</strong></pre>
+<pre><strong>include/core/shout.hpp</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" data-filename="include/shout.hpp"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" data-filename="include/core/shout.hpp"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> shout<span class="op">()</span> <span class="op">{</span></span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    printf<span class="op">(</span><span class="st">"Shouting from shout.hpp!</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
@@ -402,7 +402,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./test_greet</span>                <span class="co"># run</span></span></code></pre></div><button title="Αντιγραφή στο πρόχειρο" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Έπειτα, δείτε ποιά ακριβώς είναι η μεταφραστική μονάδα που βλέπει ο compiler:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">g++</span> <span class="at">-E</span> <span class="at">-o</span> tu.ii main.cpp</span></code></pre></div><button title="Αντιγραφή στο πρόχειρο" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Οι περισσότερες γραμμές στην αρχή είναι επικόλληση από το <code>stdio.h&gt;</code>, ενώ στο τέλος είναι και ο δικός μας κώδικας.</p>
+<p>Οι περισσότερες γραμμές στην αρχή είναι επικόλληση από το <code>&lt;stdio.h&gt;</code>, ενώ στο τέλος είναι και ο δικός μας κώδικας.</p>
 <p>Αν τώρα αποφασίσουμε να κάνουμε compile με την παρακάτω εντολή, η οποία λέει στον compiler να συμπεριλάβει και τον φάκελο <code>include</code> στους φακέλους που αναζητάει αρχεία, πώς θα μπορούσαμε να αντικαταστήσουμε τις 3 πρώτες γραμμές του <code>main.cpp</code>;</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">g++</span> <span class="at">-Iinclude</span> <span class="at">-o</span> test_greet main.cpp</span></code></pre></div><button title="Αντιγραφή στο πρόχειρο" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Αν βρήκατε την σωστή απάντηση και γράφετε τον κώδικα στο VSCode, ο διακομιστής γλώσσας <code>clangd</code> που είδαμε στην αρχή, αν είναι ενεργοποιημένος, θα υπογραμμίζει με κόκκινο κάποιες γραμμές γιατί παραπονιέται πως δεν υπάρχουν τα αρχεία στις τροποποιημένες γραμμές με τα <code>#include</code>. Αυτό είναι φυσιολογικό καθώς δεν γνωρίζει για την εντολή <code>-Iinclude</code> που δώσαμε στον compiler. Αν θέλουμε ο <code>clangd</code> να γνωρίζει από πριν τις παραμέτρους που δίνουμε στον <code>g++</code> ή στον <code>clang++</code>, θα πρέπει να τις δηλώσουμε στο αρχείο <code>CMakeLists.txt</code> όταν μάθουμε αργότερα πώς να φτιάχνουμε πιο οργανωμένα ένα project χρησιμοποιώντας το πρόγραμμα <code>cmake</code>.</p>
@@ -422,7 +422,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#define TEXT </span><span class="st">"Just some text"</span></span>
 <span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    printf<span class="op">(</span>TEXT<span class="op">);</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    printf<span class="op">(</span>TEXT <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
 <span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
 <span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Αντιγραφή στο πρόχειρο" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -441,13 +441,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a><span class="co">Οι μακροεντολές δεν είναι κώδικας που βλέπει ο compiler και δεν εντάσσεται σε αυτόν</span></span>
 <span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="co">τον κανόνα, οπότε διαφορετικές μακροεντολές πρέπει να βρίσκονται σε διαφορετική γραμμή.</span></span>
 <span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a><span class="co">*/</span></span>
-<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a><span class="pp">#define CODE_BLOCK </span><span class="er">\</span><span class="pp">  </span><span class="co">// Εδώ ξεκινάει η μακροεντολή</span></span>
-<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span> \</span>
-<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>    printf<span class="op">(</span>TEXT<span class="op">);</span> <span class="co">// Εδώ τελειώνει ο ορισμός της</span></span>
-<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>CODE_BLOCK <span class="co">// Ο preprocessor απλά κάνει επικόλληση εδώ</span></span>
-<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Αντιγραφή στο πρόχειρο" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a><span class="pp">#define CODE_BLOCK </span><span class="op">\</span></span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a><span class="co">/* Εδώ ξεκινάει η μακροεντολή*/</span><span class="pp"> </span><span class="op">\</span></span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span><span class="pp"> </span>main<span class="op">()</span><span class="pp"> </span><span class="op">{</span><span class="pp"> </span><span class="op">\</span></span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a><span class="pp">    </span>printf<span class="op">(</span>TEXT<span class="pp"> </span><span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span><span class="pp"> </span><span class="co">// Εδώ τελειώνει ο ορισμός της</span></span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>CODE_BLOCK <span class="co">// Ο preprocessor απλά κάνει επικόλληση εδώ</span></span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Αντιγραφή στο πρόχειρο" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Δοκιμάστε να δείτε την μεταφραστική μονάδα (συγκεκριμένα τις τελευταίες γραμμές) που βλέπει ο compiler μετά την επεξεργασία του κώδικα από τον preprocessor, αφού αντιγράψετε τον παραπάνω κώδικα σε ένα αρχείο <code>pre_test.cpp</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">g++</span> <span class="at">-E</span> <span class="at">-o</span> tu_code.ii pre_test.cpp <span class="co"># Θα δημιουργηθεί το αρχείο tu_code.ii</span></span></code></pre></div><button title="Αντιγραφή στο πρόχειρο" class="code-copy-button"><i class="bi"></i></button></div>
