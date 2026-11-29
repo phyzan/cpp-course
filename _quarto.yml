@@ -11,6 +11,9 @@ book:
     - chapters/1-softwares.qmd
     - chapters/2-program-creation.qmd
     - chapters/3-c_intro.qmd
+    - chapters/4-basic-types.qmd
+  appendices:
+    - chapters/appendix-tables.qmd
 
 lang: el
 
